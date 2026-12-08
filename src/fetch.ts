@@ -1,4 +1,4 @@
-import * as v from "@valibot/valibot"
+import * as v from "valibot"
 import { Octokit, type RestEndpointMethodTypes } from "@octokit/rest"
 
 export const Integer = v.pipe(v.string(), v.transform(Number), v.integer())
