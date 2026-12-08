@@ -6,16 +6,11 @@ export const Header = ({ children }: { children: JSX.Element }) => {
   return (
     <header>
       <A href="/">
-        <h1>
-          GitSplash
-        </h1>
+        <h1>GitSplash</h1>
       </A>
       <section>
         <p>Convert any GitHub repository into an image gallery</p>
-        <SocialLink
-          href="https://github.com/scarf005/gitsplash"
-          title="project repository"
-        >
+        <SocialLink href="https://github.com/scarf005/gitsplash" title="project repository">
           <GitHubIcon />
         </SocialLink>
       </section>

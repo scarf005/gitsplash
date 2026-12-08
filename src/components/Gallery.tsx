@@ -20,10 +20,7 @@ export function Gallery(props: Props) {
 
   return (
     <>
-      <div
-        class="gallery"
-        style={{ "--columns": props.columnCount }}
-      >
+      <div class="gallery" style={{ "--columns": props.columnCount }}>
         <For each={Array.from(props.images.values())}>
           {(image) => (
             <div
@@ -39,7 +36,7 @@ export function Gallery(props: Props) {
                   <a
                     class="download-button"
                     href={image.url}
-                    download
+                    download=""
                     onClick={(e) => e.stopPropagation()}
                   >
                     ⬇

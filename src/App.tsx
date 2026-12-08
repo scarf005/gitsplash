@@ -34,7 +34,7 @@ export default function App() {
   const handleSubmit = (e: Event) => {
     e.preventDefault()
     if (repoQuery.isSuccess) {
-      repoQuery.refetch()
+      void repoQuery.refetch()
       return
     }
 
@@ -55,11 +55,12 @@ export default function App() {
         <div class="rate-limit-info">
           <span>Rate Limit Remaining: {repoQuery.data?.rateLimitRemaining}</span>
           <span>
-            Rate Limit Reset:{"  "}{repoQuery.data?.rateLimitReset instanceof Date
-              ? <Time time={repoQuery.data?.rateLimitReset} />
-              : (
-                "-"
-              )}
+            Rate Limit Reset:{"  "}
+            {repoQuery.data?.rateLimitReset instanceof Date ? (
+              <Time time={repoQuery.data?.rateLimitReset} />
+            ) : (
+              "-"
+            )}
           </span>
         </div>
       </Header>
@@ -117,9 +118,11 @@ export default function App() {
           {(data) => (
             <Gallery
               images={data().groups}
-              repoUrl={params.owner && params.repo
-                ? `https://github.com/${params.owner}/${params.repo}`
-                : ""}
+              repoUrl={
+                params.owner && params.repo
+                  ? `https://github.com/${params.owner}/${params.repo}`
+                  : ""
+              }
               branch={params.tree || "main"}
               columnCount={columnCount()}
             />

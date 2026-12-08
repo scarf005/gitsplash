@@ -16,12 +16,7 @@ export const GitHubIcon = ({ size = 24 }: Props) => (
 )
 
 export const SocialLink = (props: JSX.AnchorHTMLAttributes<HTMLAnchorElement>) => (
-  <a
-    target="_blank"
-    rel="noopener noreferrer"
-    class="github-link"
-    {...props}
-  >
+  <a target="_blank" rel="noopener noreferrer" class="github-link" {...props}>
     {props.children}
   </a>
 )
