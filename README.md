@@ -4,12 +4,13 @@
 
 ## Running
 
-You need to have Deno v2.0.0 or later installed to run this repo.
+You need Node.js and pnpm installed to run this repo.
 
-Start a dev server:
+Install dependencies and start a dev server:
 
 ```sh
-$ deno task dev
+$ pnpm install
+$ pnpm dev
 ```
 
 ## Deploy
@@ -17,5 +18,5 @@ $ deno task dev
 Build production assets:
 
 ```
-$ deno task build
+$ pnpm build
 ```

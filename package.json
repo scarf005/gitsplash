@@ -1,0 +1,32 @@
+{
+  "name": "gitsplash",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build",
+    "preview": "vp preview",
+    "check": "vp check",
+    "prepare": "vp config"
+  },
+  "dependencies": {
+    "@denostack/superserial": "jsr:^0.3.5",
+    "@octokit/rest": "21.0.2",
+    "@solidjs/router": "^0.15.4",
+    "@std/datetime": "jsr:^0.225.7",
+    "@tanstack/query-persist-client-core": "^5.108.6",
+    "@tanstack/query-sync-storage-persister": "^5.108.6",
+    "@tanstack/solid-query": "^5.108.6",
+    "@tanstack/solid-query-devtools": "^5.108.6",
+    "@tanstack/solid-query-persist-client": "^5.108.6",
+    "solid-js": "^1.9.20",
+    "valibot": "^0.42.1"
+  },
+  "devDependencies": {
+    "solid-devtools": "^0.30.1",
+    "vite": "catalog:",
+    "vite-plugin-solid": "^2.11.17",
+    "vite-plus": "catalog:"
+  },
+  "packageManager": "pnpm@10.33.0"
+}

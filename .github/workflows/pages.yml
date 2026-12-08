@@ -14,9 +14,6 @@ concurrency:
   group: "pages"
   cancel-in-progress: true
 
-env:
-  DENO_DIR: ${{ github.workspace }}/.deno
-
 jobs:
   # Single deploy job since we're just deploying
   deploy:
@@ -28,23 +25,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Deno
-        uses: denoland/setup-deno@v2
-
-      - uses: actions/cache/restore@v4
-        id: cache
+      - name: Set up Vite+
+        uses: voidzero-dev/setup-vp@v1.22.0
         with:
-          path: ${{ env.DENO_DIR }}
-          key: cache-${{ runner.os }}-test-${{ hashFiles('deno.lock') }}
-          restore-keys: cache-${{ runner.os }}
+          node-version: "24"
+          cache: true
+
+      - name: Check source files
+        run: vp check
 
       - name: Build
-        run: deno task build
-
-      - uses: actions/cache/save@v4
-        with:
-          path: ${{ env.DENO_DIR }}
-          key: ${{ steps.cache.outputs.cache-primary-key }}
+        run: vp build
 
       - name: Setup Pages
         uses: actions/configure-pages@v4

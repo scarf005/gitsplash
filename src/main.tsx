@@ -43,9 +43,7 @@ render(
       client={queryClient}
       persistOptions={{ persister: localStoragePersister }}
     >
-      <Router>
-        {routes}
-      </Router>
+      <Router>{routes}</Router>
       <SolidQueryDevtools buttonPosition="bottom-left" />
     </PersistQueryClientProvider>
   ),

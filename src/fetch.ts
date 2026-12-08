@@ -1,4 +1,4 @@
-import * as v from "@valibot/valibot"
+import * as v from "valibot"
 import { Octokit, type RestEndpointMethodTypes } from "@octokit/rest"
 
 export const Integer = v.pipe(v.string(), v.transform(Number), v.integer())
@@ -12,16 +12,20 @@ export type ImageGroup = v.InferOutput<typeof ImageGroup>
 export const Images = v.fallback(v.map(v.string(), ImageGroup), () => new Map())
 type Images = v.InferOutput<typeof Images>
 
-export const queryImages = async (
-  { auth, ...params }: RestEndpointMethodTypes["git"]["getTree"]["parameters"],
-) => {
+export const queryImages = async ({
+  auth,
+  ...params
+}: RestEndpointMethodTypes["git"]["getTree"]["parameters"]) => {
   const octokit = new Octokit({ auth })
-  const { data, headers } = await octokit.rest.git.getTree(
-    { ...params, recursive: "true" },
-  )
+  const { data, headers } = await octokit.rest.git.getTree({ ...params, recursive: "true" })
   const rateLimitRemaining = v.parse(catchAll(Integer), headers["x-ratelimit-remaining"])
   const rateLimitReset = v.parse(
-    catchAll(v.pipe(Integer, v.transform((x) => new Date(x)))),
+    catchAll(
+      v.pipe(
+        Integer,
+        v.transform((x) => new Date(x)),
+      ),
+    ),
     headers["x-ratelimit-reset"],
   )
 
@@ -31,8 +35,7 @@ export const queryImages = async (
     if (!file.path || !file.sha || typeof file.path !== "string") continue
     if (!/\.(jpg|jpeg|png|gif|webp|svg)$/i.test(file.path)) continue
 
-    const url =
-      `https://raw.githubusercontent.com/${params.owner}/${params.repo}/${params.tree_sha}/${file.path}`
+    const url = `https://raw.githubusercontent.com/${params.owner}/${params.repo}/${params.tree_sha}/${file.path}`
 
     const existing = groups.get(file.sha)
     if (existing) {

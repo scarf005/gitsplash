@@ -11,15 +11,21 @@ interface Props {
 }
 
 export function ImageModal(props: Props) {
+  // Solid assigns the element through `ref={modalRef}`
+  // oxlint-disable-next-line no-unassigned-vars
   let modalRef: HTMLDivElement | undefined
   const [isClosing, setIsClosing] = createSignal(false)
 
   const handleClose = () => {
     setIsClosing(true)
-    modalRef?.addEventListener("animationend", () => {
-      setIsClosing(false)
-      props.onClose()
-    }, { once: true })
+    modalRef?.addEventListener(
+      "animationend",
+      () => {
+        setIsClosing(false)
+        props.onClose()
+      },
+      { once: true },
+    )
   }
 
   return (
@@ -30,18 +36,11 @@ export function ImageModal(props: Props) {
           class={`modal-overlay ${props.isOpen ? "open" : ""} ${isClosing() ? "closing" : ""}`}
           onClick={handleClose}
         >
-          <div
-            class="modal-content"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div class="modal-content" onClick={(e) => e.stopPropagation()}>
             <img src={props.image?.url} alt="" />
             <div class="modal-info">
               <div class="modal-actions">
-                <a
-                  class="download-button"
-                  href={props.image?.url}
-                  download
-                >
+                <a class="download-button" href={props.image?.url} download="">
                   ⬇ Download
                 </a>
                 <a
@@ -55,7 +54,9 @@ export function ImageModal(props: Props) {
                 </a>
               </div>
               <div class="modal-paths">
-                {Array.from(props.image?.paths || []).map((path) => <div class="path">{path}</div>)}
+                {Array.from(props.image?.paths || []).map((path) => (
+                  <div class="path">{path}</div>
+                ))}
               </div>
             </div>
           </div>
